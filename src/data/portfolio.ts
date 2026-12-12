@@ -23,6 +23,7 @@ export interface ProjectItem {
   year: string;
   image: string;
   imageAlt: string;
+  video?: string;
   tagline: string;
   description: string;
   outcomes: string[];
@@ -54,19 +55,19 @@ export const PROFILE = {
   resumeUrl: assetUrl('/assets/aistudio/Jyotika-Sawlani-SrBA_a9debc6c.pdf'),
   tagline: 'Chasing the why and how.',
   bioParagraphs: [
-    'I’m a CSPO-certified, AI-powered Senior Business Analyst with 5+ years of experience building SaaS products across insurance, healthcare, and finance. Starting out as a software developer and project manager gave me a handy superpower: I can map out stakeholder strategy at 10 AM and debug an MSSQL query or .rdl template by lunch.',
-    'At HCIactive, I lead a 3-person analytics team and tinker with AI workflows—hooking Cursor AI up to internal MCPs and RAG so plain-English ideas turn into working SSRS reports 55% faster. Outside sprint boards, you’ll find me chasing my 12-books-a-year goal or aiming for triple-twenty on a dartboard.'
+    'I enjoy understanding why things are built, how they work, what could make them better.',
+    'I’m a CSPO-certified, AI-powered Senior Business Analyst with 5+ years of experience building SaaS products across insurance, healthcare, and finance. Starting out as a software developer and project manager gave me a handy superpower: I can map out stakeholder strategy at 10 AM and debug an MSSQL query or .rdl template by lunch.'
   ],
   metrics: [
     { value: '5+ yrs', label: 'Building SaaS Products' },
     { value: '200+', label: 'Custom Reports Shipped' },
     { value: '55%', label: 'Faster Report Turnaround' },
-    { value: '12 / yr', label: 'Books Read (Plus 9.5 CGPA)' },
+    { value: '12 / yr', label: 'Books Read' },
   ],
   credentials: [
     'Certified Scrum Product Owner (CSPO)',
     'Google Project Management (PMP Track)',
-    'B.E. Computer Engineering · Govt. Engineering College, Gandhinagar',
+    'B.E. Computer Engineering · Govt. Engineering College, Gandhinagar (9.5 CGPA)',
   ],
   coreToolkit: [
     'Requirements & BRD / FRD Architecture',
@@ -146,6 +147,7 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     image: assetUrl('/media/proj-meceo.svg'),
     imageAlt: 'Bold dark geometric MECE tree diagram representing Meceo root cause analysis buckets',
+    video: assetUrl('/assets/aistudio/meceo-walkthrough_09f35233.mp4'),
     tagline:
       'Transforming ambiguous problem statements and raw hypotheses into MECE root-cause frameworks.',
     description:

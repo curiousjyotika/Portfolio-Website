@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { PROJECTS } from '../data/portfolio';
 import EditorialImage from './EditorialImage';
 
 export default function ProjectsPage() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
   const total = PROJECTS.length;
 
   const goUp = useCallback(() => {
@@ -30,6 +31,16 @@ export default function ProjectsPage() {
     return () => window.removeEventListener('keydown', handleKey);
   }, [goUp, goDown]);
 
+  // Pause inactive project videos when switching slides
+  useEffect(() => {
+    const activeId = PROJECTS[activeIndex]?.id;
+    Object.entries(videoRefs.current).forEach(([id, el]) => {
+      if (id !== activeId && el && !el.paused) {
+        el.pause();
+      }
+    });
+  }, [activeIndex]);
+
   const activeProject = PROJECTS[activeIndex];
 
   return (
@@ -48,7 +59,7 @@ export default function ProjectsPage() {
           <div className="max-w-2xl space-y-3">
             <p className="text-xs font-semibold text-[#e03f0d]">Selected Projects</p>
             <h1 className="text-3xl font-bold leading-tight tracking-tight text-[#F4F4F5] sm:text-5xl">
-              Big portals, smart AI pipelines, and zero boring spreadsheets.
+              Apps I built, outside of work, that I can use everyday. Just for fun.
             </h1>
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-[#D4D4D8]">
@@ -130,7 +141,7 @@ export default function ProjectsPage() {
 
         {/* Right Vertical Sliding Carousel Stage */}
         <div className="lg:col-span-8">
-          <div className="relative h-[760px] overflow-hidden rounded-3xl bg-[#14141A] sm:h-[720px]">
+          <div className="relative h-[780px] overflow-hidden rounded-3xl bg-[#14141A] sm:h-[760px]">
             <div
               className="h-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
               style={{ transform: `translateY(-${activeIndex * 100}%)` }}
@@ -138,42 +149,81 @@ export default function ProjectsPage() {
               {PROJECTS.map((project) => (
                 <article
                   key={project.id}
-                  className="flex h-[760px] flex-col justify-between overflow-y-auto sm:h-[720px]"
+                  className="flex h-[780px] flex-col justify-between overflow-y-auto sm:h-[760px]"
                 >
-                  {/* Visual media top section */}
-                  <div className="relative h-[250px] shrink-0 overflow-hidden bg-[#101014] sm:h-[290px]">
-                    <EditorialImage
-                      src={project.image}
-                      alt={project.imageAlt}
-                      title={project.title}
-                      className="h-full w-full object-cover"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
-                    />
-                    <div className="absolute inset-x-6 bottom-5 flex items-end justify-between gap-4">
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2 text-xs text-[#E4E4E7]">
-                          <span className="font-mono font-semibold text-[#e03f0d] tabular-nums">
-                            {project.index}
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span>{project.category}</span>
-                        </div>
-                        <h2 className="text-xl font-bold tracking-tight text-[#F4F4F5] sm:text-2xl">
-                          {project.title}
-                        </h2>
-                      </div>
-                      <span className="rounded-lg bg-[#1A1A22] px-3 py-1 font-mono text-xs text-[#F4F4F5] tabular-nums">
-                        {project.year}
-                      </span>
+                  {/* Visual media top section: Video player when walkthrough exists, else editorial image */}
+                  {project.video ? (
+                    <div className="relative h-[280px] shrink-0 overflow-hidden bg-[#09090B] sm:h-[340px]">
+                      <video
+                        ref={(el) => {
+                          videoRefs.current[project.id] = el;
+                        }}
+                        src={project.video}
+                        poster={project.image}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        aria-label={`${project.title} walkthrough video`}
+                        className="h-full w-full bg-[#09090B] object-contain"
+                      >
+                        Your browser does not support embedded video playback.
+                      </video>
                     </div>
-                  </div>
+                  ) : (
+                    <div className="relative h-[250px] shrink-0 overflow-hidden bg-[#101014] sm:h-[290px]">
+                      <EditorialImage
+                        src={project.image}
+                        alt={project.imageAlt}
+                        title={project.title}
+                        className="h-full w-full object-cover"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+                      />
+                      <div className="absolute inset-x-6 bottom-5 flex items-end justify-between gap-4">
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2 text-xs text-[#E4E4E7]">
+                            <span className="font-mono font-semibold text-[#e03f0d] tabular-nums">
+                              {project.index}
+                            </span>
+                            <span aria-hidden="true">·</span>
+                            <span>{project.category}</span>
+                          </div>
+                          <h2 className="text-xl font-bold tracking-tight text-[#F4F4F5] sm:text-2xl">
+                            {project.title}
+                          </h2>
+                        </div>
+                        <span className="rounded-lg bg-[#1A1A22] px-3 py-1 font-mono text-xs text-[#F4F4F5] tabular-nums">
+                          {project.year}
+                        </span>
+                      </div>
+                    </div>
+                  )}
 
                   {/* Description & impact details */}
                   <div className="flex flex-1 flex-col justify-between space-y-5 p-6 sm:p-8">
                     <div className="space-y-4">
+                      {project.video && (
+                        <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+                          <div className="space-y-1">
+                            <div className="flex items-center gap-2 text-xs text-[#A1A1AA]">
+                              <span className="font-mono font-semibold text-[#e03f0d] tabular-nums">
+                                {project.index}
+                              </span>
+                              <span aria-hidden="true">·</span>
+                              <span>{project.category}</span>
+                            </div>
+                            <h2 className="text-xl font-bold tracking-tight text-[#F4F4F5] sm:text-2xl">
+                              {project.title}
+                            </h2>
+                          </div>
+                          <span className="shrink-0 rounded-lg bg-[#1A1A22] px-3 py-1 font-mono text-xs text-[#F4F4F5] tabular-nums">
+                            {project.year}
+                          </span>
+                        </div>
+                      )}
+
                       <p className="text-lg font-semibold text-[#F4F4F5]">
                         {project.tagline}
                       </p>

@@ -85,7 +85,7 @@ export default function ContactPage() {
             </h1>
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-[#D4D4D8]">
-            Drop your name and message below. Both get neatly logged to an Excel sheet and pinged straight to my WhatsApp.
+            Drop your name and message below. It will get pinged straight to my WhatsApp.
           </p>
         </div>
       </section>
@@ -181,7 +181,7 @@ export default function ContactPage() {
                 </button>
 
                 <span className="text-xs text-[#A1A1AA]">
-                  Logs to Excel + notifies on WhatsApp
+                  Notifies me on WhatsApp
                 </span>
               </div>
             </form>
