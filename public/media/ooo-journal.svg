@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" fill="none">
+  <rect width="900" height="900" fill="#09090b" />
+  <!-- Open notebook spread -->
+  <rect x="140" y="180" width="620" height="540" rx="8" fill="#121216" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5" />
+  <line x1="450" y1="180" x2="450" y2="720" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5" />
+  <!-- Hand-drawn system diagram on right page -->
+  <circle cx="560" cy="340" r="34" stroke="#e03f0d" stroke-width="2" />
+  <rect x="520" y="450" width="165" height="68" rx="4" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.5" />
+  <line x1="560" y1="374" x2="560" y2="450" stroke="#e03f0d" stroke-width="1.5" />
+  <!-- Margin lines on left page -->
+  <g stroke="#ffffff" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round">
+    <line x1="200" y1="270" x2="380" y2="270" />
+    <line x1="200" y1="310" x2="345" y2="310" />
+    <line x1="200" y1="350" x2="365" y2="350" />
+    <line x1="200" y1="420" x2="330" y2="420" />
+    <line x1="200" y1="460" x2="390" y2="460" />
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" fill="none">
+  <rect width="900" height="1125" fill="#101014" />
+
+  <!-- Bold solid geometric backdrop shapes -->
+  <circle cx="670" cy="240" r="190" fill="#e03f0d" />
+  <path d="M80 780 A260 260 0 0 1 600 780 L600 1050 L80 1050 Z" fill="#1B1B22" />
+  <rect x="570" y="610" width="240" height="240" rx="48" fill="#F4F4F5" fill-opacity="0.92" />
+  <circle cx="215" cy="245" r="72" fill="#24242E" />
+  <circle cx="215" cy="245" r="24" fill="#e03f0d" />
+
+  <!-- Stylized bold graphic portrait silhouette -->
+  <path d="M285 450 C272 290 342 195 455 195 C568 195 636 290 618 455 C636 555 642 645 622 720 L278 720 C264 635 292 540 285 450 Z" fill="#1E1E26" />
+  <circle cx="450" cy="405" r="142" fill="#2A2A35" />
+  <!-- Warm graphic face highlight & glasses/character detail -->
+  <path d="M350 385 C350 325 398 282 458 282 C518 282 560 325 560 385 C560 462 514 524 450 524 C386 524 350 462 350 385 Z" fill="#32323F" />
+  <!-- Playful bold geometric glasses -->
+  <rect x="372" y="362" width="66" height="44" rx="14" stroke="#F4F4F5" stroke-width="5" fill="#101014" fill-opacity="0.45" />
+  <rect x="462" y="362" width="66" height="44" rx="14" stroke="#F4F4F5" stroke-width="5" fill="#101014" fill-opacity="0.45" />
+  <line x1="438" y1="382" x2="462" y2="382" stroke="#F4F4F5" stroke-width="5" />
+  <!-- Subtle warm smile arc -->
+  <path d="M424 446 Q450 468 478 446" stroke="#e03f0d" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Solid stylized jacket shoulders -->
+  <path d="M165 1125 C185 880 250 725 370 675 L450 770 L530 675 C650 725 715 880 735 1125 Z" fill="#15151B" />
+  <path d="M370 675 L450 865 L530 675 Z" fill="#e03f0d" />
+  <circle cx="710" cy="960" r="34" fill="#e03f0d" />
+</svg>

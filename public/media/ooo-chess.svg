@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" fill="none">
+  <rect width="900" height="900" fill="#09090b" />
+  <circle cx="450" cy="340" r="240" fill="#e03f0d" fill-opacity="0.1" />
+  <!-- Minimalist chess king & queen silhouettes -->
+  <path d="M340 670 L420 670 L405 460 L425 430 L335 430 L355 460 Z" fill="#18181f" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.5" />
+  <circle cx="380" cy="395" r="26" fill="#18181f" stroke="#ffffff" stroke-opacity="0.2" />
+  <line x1="380" y1="340" x2="380" y2="370" stroke="#e03f0d" stroke-width="3" />
+  <line x1="366" y1="354" x2="394" y2="354" stroke="#e03f0d" stroke-width="3" />
+  <path d="M485 670 L555 670 L542 505 L560 480 L480 480 L498 505 Z" fill="#131317" stroke="#e03f0d" stroke-opacity="0.55" stroke-width="1.5" />
+  <circle cx="520" cy="450" r="22" fill="#e03f0d" fill-opacity="0.75" />
+  <line x1="160" y1="670" x2="740" y2="670" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5" />
+</svg>

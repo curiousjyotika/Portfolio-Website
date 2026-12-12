@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" fill="none">
+  <rect width="900" height="900" fill="#0b0b0e" />
+  <!-- Stepwell geometric architecture -->
+  <polygon points="100,140 800,140 800,760 100,760" fill="#111115" stroke="#ffffff" stroke-opacity="0.08" />
+  <polygon points="180,220 720,220 720,680 180,680" fill="#0e0e12" stroke="#ffffff" stroke-opacity="0.1" />
+  <polygon points="260,300 640,300 640,600 260,600" fill="#0b0b0e" stroke="#e03f0d" stroke-opacity="0.45" />
+  <polygon points="340,380 560,380 560,520 340,520" fill="#070709" />
+  <!-- Brutalist diagonal sunlight shadow -->
+  <polygon points="100,140 560,140 340,520 100,760" fill="#e03f0d" fill-opacity="0.08" />
+  <line x1="100" y1="140" x2="340" y2="380" stroke="#ffffff" stroke-opacity="0.1" />
+  <line x1="800" y1="140" x2="560" y2="380" stroke="#ffffff" stroke-opacity="0.1" />
+</svg>

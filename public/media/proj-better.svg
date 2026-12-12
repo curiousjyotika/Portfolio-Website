@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" fill="none">
+  <rect width="1200" height="780" fill="#101014" />
+
+  <!-- Bold solid background geometric shapes -->
+  <circle cx="220" cy="210" r="150" fill="#1C1C24" />
+  <circle cx="960" cy="560" r="170" fill="#e03f0d" fill-opacity="0.92" />
+
+  <!-- Left: Mobile-first Daily State Check-In & Energy Calibration Card -->
+  <rect x="170" y="135" width="330" height="510" rx="44" fill="#181820" />
+  <rect x="215" y="185" width="150" height="24" rx="12" fill="#e03f0d" />
+  <rect x="215" y="230" width="240" height="18" rx="9" fill="#2D2D39" />
+
+  <!-- 5-tier energy calibration circles -->
+  <circle cx="235" cy="315" r="22" fill="#2B2B37" />
+  <circle cx="285" cy="315" r="22" fill="#2B2B37" />
+  <circle cx="335" cy="315" r="22" fill="#F4F4F5" />
+  <circle cx="385" cy="315" r="22" fill="#e03f0d" />
+  <circle cx="435" cy="315" r="22" fill="#2B2B37" />
+
+  <!-- Tactile checklist action blocks -->
+  <rect x="215" y="385" width="240" height="58" rx="18" fill="#F4F4F5" />
+  <circle cx="250" cy="414" r="14" fill="#e03f0d" />
+  <rect x="280" y="405" width="140" height="18" rx="9" fill="#101014" />
+
+  <rect x="215" y="463" width="240" height="58" rx="18" fill="#24242E" />
+  <circle cx="250" cy="492" r="14" fill="#F4F4F5" />
+  <rect x="280" y="483" width="115" height="18" rx="9" fill="#525264" />
+
+  <rect x="215" y="541" width="240" height="58" rx="18" fill="#24242E" />
+  <circle cx="250" cy="570" r="14" fill="#323240" />
+  <rect x="280" y="561" width="155" height="18" rx="9" fill="#525264" />
+
+  <!-- Right: 7-Day Vitality & Velocity Solid Bar Chart Card -->
+  <rect x="550" y="185" width="480" height="410" rx="40" fill="#F4F4F5" />
+  <rect x="605" y="235" width="190" height="24" rx="12" fill="#101014" />
+  <circle cx="955" cy="247" r="22" fill="#e03f0d" />
+
+  <!-- 7 day vitality bars -->
+  <rect x="605" y="410" width="38" height="130" rx="14" fill="#D4D4DC" />
+  <rect x="659" y="370" width="38" height="170" rx="14" fill="#D4D4DC" />
+  <rect x="713" y="435" width="38" height="105" rx="14" fill="#101014" />
+  <rect x="767" y="330" width="38" height="210" rx="14" fill="#e03f0d" />
+  <rect x="821" y="355" width="38" height="185" rx="14" fill="#101014" />
+  <rect x="875" y="305" width="38" height="235" rx="14" fill="#e03f0d" />
+  <rect x="929" y="385" width="38" height="155" rx="14" fill="#101014" />
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 750" fill="none">
+  <rect width="1000" height="750" fill="#101014" />
+  <circle cx="500" cy="375" r="280" fill="#1D1D25" />
+  <circle cx="500" cy="375" r="210" fill="#272732" />
+  <circle cx="500" cy="375" r="135" fill="#F4F4F5" />
+  <circle cx="500" cy="375" r="68" fill="#101014" />
+  <circle cx="500" cy="375" r="28" fill="#e03f0d" />
+  <!-- Playful bold geometric dart -->
+  <path d="M518 362 L715 190 L745 222 Z" fill="#F4F4F5" />
+  <polygon points="715,190 805,135 775,205 815,240 745,222" fill="#e03f0d" />
+  <circle cx="170" cy="590" r="65" fill="#e03f0d" fill-opacity="0.9" />
+</svg>
