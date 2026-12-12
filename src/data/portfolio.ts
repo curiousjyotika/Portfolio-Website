@@ -40,6 +40,9 @@ export interface GalleryItem {
   imageAlt: string;
 }
 
+const assetUrl = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+
 export const PROFILE = {
   name: 'Jyotika Sawlani',
   role: 'Senior Business Analyst & Product Owner',
@@ -48,7 +51,7 @@ export const PROFILE = {
   email: 'sawlanijyotika@gmail.com',
   phone: '+91-7383644843',
   whatsappNumber: '917383644843',
-  resumeUrl: '/assets/aistudio/Jyotika-Sawlani-SrBA_a9debc6c.pdf',
+  resumeUrl: assetUrl('/assets/aistudio/Jyotika-Sawlani-SrBA_a9debc6c.pdf'),
   tagline: 'Chasing the why and how.',
   bioParagraphs: [
     'I’m a CSPO-certified, AI-powered Senior Business Analyst with 5+ years of experience building SaaS products across insurance, healthcare, and finance. Starting out as a software developer and project manager gave me a handy superpower: I can map out stakeholder strategy at 10 AM and debug an MSSQL query or .rdl template by lunch.',
@@ -71,7 +74,7 @@ export const PROFILE = {
     'MSSQL · SSRS · Power BI · Tableau',
     'Agile Backlog & Stakeholder Alignment',
   ],
-  portrait: '/media/jyotika-portrait.svg',
+  portrait: assetUrl('/media/jyotika-portrait.svg'),
 };
 
 export const WORK_EXPERIENCE: WorkExperienceItem[] = [
@@ -83,7 +86,7 @@ export const WORK_EXPERIENCE: WorkExperienceItem[] = [
     role: 'Senior Business Analyst',
     period: 'Aug 2023 – Present',
     location: 'Ahmedabad',
-    image: '/media/work-hci-srba.svg',
+    image: assetUrl('/media/work-hci-srba.svg'),
     imageAlt: 'Minimalist dark architectural telemetry visualization representing analytics leadership at HCIactive',
     summary:
       'Leading the 3-person analytics department overseeing client and internal business intelligence while pioneering AI-assisted report generation across 25+ enterprise healthcare and insurance accounts.',
@@ -102,7 +105,7 @@ export const WORK_EXPERIENCE: WorkExperienceItem[] = [
     role: 'Software Developer & Acting Product Owner',
     period: 'May 2022 – Aug 2023',
     location: 'Ahmedabad',
-    image: '/media/work-hci-dev.svg',
+    image: assetUrl('/media/work-hci-dev.svg'),
     imageAlt: 'Monochrome geometric interface structure representing ADA accessibility and Agent Portal ownership',
     summary:
       'Bridged engineering execution and product ownership at the intersection of insurance, healthcare, and finance—driving platform accessibility and owning core portal business rules.',
@@ -121,7 +124,7 @@ export const WORK_EXPERIENCE: WorkExperienceItem[] = [
     role: 'Associate Project Manager',
     period: 'Nov 2020 – Apr 2022',
     location: 'India',
-    image: '/media/work-launch-engine.svg',
+    image: assetUrl('/media/work-launch-engine.svg'),
     imageAlt: 'Dark editorial sprint grid artwork symbolizing concurrent web and mobile delivery',
     summary:
       'Orchestrated concurrent multi-platform client deliveries, establishing structured Agile rituals and crisp functional specifications from discovery through launch.',
@@ -141,7 +144,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Meceo — AI Copilot for Root Cause Analysis',
     category: 'Decision Intelligence · Google GenAI SDK',
     year: '2026',
-    image: '/media/proj-meceo.svg',
+    image: assetUrl('/media/proj-meceo.svg'),
     imageAlt: 'Bold dark geometric MECE tree diagram representing Meceo root cause analysis buckets',
     tagline:
       'Transforming ambiguous problem statements and raw hypotheses into MECE root-cause frameworks.',
@@ -168,7 +171,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Better — Adaptive AI Habit Coach',
     category: 'Behavioral AI · Mobile-First Coaching',
     year: '2026',
-    image: '/media/proj-better.svg',
+    image: assetUrl('/media/proj-better.svg'),
     imageAlt: 'Bold dark geometric mobile habit check-in and 7-day vitality chart illustration for Better',
     tagline:
       'Adapting daily goals to real-time mood and energy levels—momentum without burnout.',
@@ -200,7 +203,7 @@ export const OOO_GALLERY: GalleryItem[] = [
     category: 'Reading',
     year: '12 / Year',
     aspect: 'landscape',
-    image: '/media/ooo-reading.svg',
+    image: assetUrl('/media/ooo-reading.svg'),
     imageAlt: 'Bold solid-shape stack of hardbound books under a warm ember circle',
   },
   {
@@ -211,7 +214,7 @@ export const OOO_GALLERY: GalleryItem[] = [
     category: 'Darts',
     year: 'After Hours',
     aspect: 'square',
-    image: '/media/ooo-darts.svg',
+    image: assetUrl('/media/ooo-darts.svg'),
     imageAlt: 'Minimalist bold target rings and dart silhouette',
   },
   {
@@ -222,7 +225,7 @@ export const OOO_GALLERY: GalleryItem[] = [
     category: 'Cat Spotting',
     year: 'Always',
     aspect: 'square',
-    image: '/media/ooo-cats.svg',
+    image: assetUrl('/media/ooo-cats.svg'),
     imageAlt: 'Playful geometric cat silhouette with bold solid shapes',
   },
   {
@@ -233,7 +236,7 @@ export const OOO_GALLERY: GalleryItem[] = [
     category: 'Music',
     year: 'Work in Progress',
     aspect: 'square',
-    image: '/media/ooo-music.svg',
+    image: assetUrl('/media/ooo-music.svg'),
     imageAlt: 'Bold geometric acoustic guitar and piano keys illustration',
   },
   {
@@ -244,7 +247,7 @@ export const OOO_GALLERY: GalleryItem[] = [
     category: 'Screen Time',
     year: 'Weekends',
     aspect: 'landscape',
-    image: '/media/ooo-binge.svg',
+    image: assetUrl('/media/ooo-binge.svg'),
     imageAlt: 'Dark cinema screen and play button shapes representing weekend binge watching',
   },
   {
@@ -255,7 +258,7 @@ export const OOO_GALLERY: GalleryItem[] = [
     category: 'Coffee',
     year: 'Daily Ritual',
     aspect: 'portrait',
-    image: '/media/ooo-espresso.svg',
+    image: assetUrl('/media/ooo-espresso.svg'),
     imageAlt: 'Dark geometric pour-over carafe and steam circles',
   },
   {
@@ -266,7 +269,7 @@ export const OOO_GALLERY: GalleryItem[] = [
     category: 'Travelling',
     year: '4 Countries',
     aspect: 'landscape',
-    image: '/media/ooo-travel.svg',
+    image: assetUrl('/media/ooo-travel.svg'),
     imageAlt: 'Tropical horizon and four destination marker circles for Indonesia, Thailand, Sri Lanka, and Vietnam',
   },
 ];
