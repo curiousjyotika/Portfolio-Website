@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 750" fill="none">
+  <rect width="1000" height="750" fill="#101014" />
+  <circle cx="250" cy="220" r="150" fill="#1C1C25" />
+  <!-- Bold solid piano keys block on bottom right -->
+  <rect x="470" y="370" width="410" height="260" rx="34" fill="#F4F4F5" />
+  <rect x="525" y="370" width="44" height="150" rx="12" fill="#101014" />
+  <rect x="595" y="370" width="44" height="150" rx="12" fill="#101014" />
+  <rect x="705" y="370" width="44" height="150" rx="12" fill="#e03f0d" />
+  <rect x="775" y="370" width="44" height="150" rx="12" fill="#101014" />
+  <!-- Bold solid acoustic guitar silhouette on left -->
+  <circle cx="300" cy="495" r="135" fill="#e03f0d" />
+  <circle cx="300" cy="340" r="92" fill="#e03f0d" />
+  <rect x="282" y="105" width="36" height="215" rx="12" fill="#F4F4F5" />
+  <circle cx="300" cy="410" r="42" fill="#101014" />
+</svg>

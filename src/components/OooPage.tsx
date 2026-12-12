@@ -50,11 +50,11 @@ export default function OooPage() {
           <div className="max-w-2xl space-y-3">
             <p className="text-xs font-semibold text-[#e03f0d]">Out Of Office</p>
             <h1 className="text-3xl font-bold leading-tight tracking-tight text-[#F4F4F5] sm:text-5xl">
-              Darts, twelve books a year, slow coffee, and zero Jira tickets.
+              Books, darts, stray cats, bad guitar, good coffee, and new stamps.
             </h1>
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-[#D4D4D8]">
-            The things that keep my batteries full once the laptop lid clicks shut—tap any frame to take a closer look.
+            Everything I get up to once the laptop closes—click any frame for a closer look.
           </p>
         </div>
       </section>
@@ -63,17 +63,17 @@ export default function OooPage() {
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="flex items-center justify-between rounded-3xl bg-[#e03f0d] p-6 text-white">
           <div>
-            <p className="text-xs font-semibold text-white/80">Reading Goal</p>
-            <p className="mt-1 text-xl font-bold">12+ Books Every Year</p>
+            <p className="text-xs font-semibold text-white/80">Annual Reading Goal</p>
+            <p className="mt-1 text-xl font-bold">12 Books Every Year</p>
           </div>
           <div className="h-12 w-12 rounded-2xl bg-white/20" aria-hidden="true" />
         </div>
         <div className="flex items-center justify-between rounded-3xl bg-[#F4F4F5] p-6 text-[#09090B]">
           <div>
-            <p className="text-xs font-semibold text-[#52525B]">After-Hours Sport</p>
-            <p className="mt-1 text-xl font-bold">Precision Darts &amp; Endgame Chess</p>
+            <p className="text-xs font-semibold text-[#52525B]">Passport So Far</p>
+            <p className="mt-1 text-xl font-bold">Indonesia · Thailand · Sri Lanka · Vietnam</p>
           </div>
-          <div className="h-12 w-12 rounded-full bg-[#e03f0d]" aria-hidden="true" />
+          <div className="h-12 w-12 shrink-0 rounded-full bg-[#e03f0d]" aria-hidden="true" />
         </div>
       </section>
 
@@ -83,7 +83,7 @@ export default function OooPage() {
         className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
       >
         {OOO_GALLERY.map((item, idx) => {
-          const isWide = idx === 0 || idx === 4;
+          const isWide = idx === 0 || idx === 6;
           return (
             <figure
               key={item.id}

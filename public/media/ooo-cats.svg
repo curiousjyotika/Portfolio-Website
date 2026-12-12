@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 750" fill="none">
+  <rect width="1000" height="750" fill="#101014" />
+  <circle cx="720" cy="210" r="145" fill="#e03f0d" />
+  <rect x="130" y="510" width="740" height="140" rx="40" fill="#1B1B24" />
+  <!-- Stylized bold geometric cat -->
+  <polygon points="355,215 395,120 455,190" fill="#F4F4F5" />
+  <polygon points="645,215 605,120 545,190" fill="#F4F4F5" />
+  <circle cx="500" cy="295" r="135" fill="#F4F4F5" />
+  <path d="M385 520 C385 395 435 355 500 355 C565 355 615 395 615 520 Z" fill="#F4F4F5" />
+  <!-- Playful tail arch -->
+  <path d="M610 495 C720 495 755 395 705 335" stroke="#F4F4F5" stroke-width="34" stroke-linecap="round" />
+  <!-- Eyes & nose -->
+  <circle cx="452" cy="285" r="18" fill="#101014" />
+  <circle cx="548" cy="285" r="18" fill="#101014" />
+  <polygon points="486,320 514,320 500,338" fill="#e03f0d" />
+  <rect x="440" y="385" width="120" height="22" rx="11" fill="#e03f0d" />
+</svg>
