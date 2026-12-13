@@ -175,6 +175,7 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     image: assetUrl('/media/proj-better.svg'),
     imageAlt: 'Bold dark geometric mobile habit check-in and 7-day vitality chart illustration for Better',
+    video: assetUrl('/assets/aistudio/better_demo_dc639fa3.mp4'),
     tagline:
       'Adapting daily goals to real-time mood and energy levels—momentum without burnout.',
     description:
