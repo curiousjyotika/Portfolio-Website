@@ -52,10 +52,10 @@ export const PROFILE = {
   email: 'sawlanijyotika@gmail.com',
   phone: '+91-7383644843',
   whatsappNumber: '917383644843',
-  resumeUrl: assetUrl('/assets/aistudio/Jyotika-Sawlani-SrBA_a9debc6c.pdf'),
+  resumeUrl: assetUrl('/assets/aistudio/Jyotika-Sawlani-SrBA_f7a8b7a0.pdf'),
   tagline: 'Chasing the why and how.',
   bioParagraphs: [
-    'I enjoy understanding why things are built, how they work, what could make them better.',
+    'Hi! I’m Jyotika. I enjoy understanding why things are built, how they work, what could make them better.',
     'I’m a CSPO-certified, AI-powered Senior Business Analyst with 5+ years of experience building SaaS products across insurance, healthcare, and finance. Starting out as a software developer and project manager gave me a handy superpower: I can map out stakeholder strategy at 10 AM and debug an MSSQL query or .rdl template by lunch.'
   ],
   metrics: [
@@ -149,7 +149,7 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'Bold dark geometric MECE tree diagram representing Meceo root cause analysis buckets',
     video: assetUrl('/assets/aistudio/meceo-walkthrough_09f35233.mp4'),
     tagline:
-      'Transforming ambiguous problem statements and raw hypotheses into MECE root-cause frameworks.',
+      'From ambiguous problem statements to an AI powered structured MECE analysis.',
     description:
       'Unstructured brainstorming often leads teams to overlapping hypotheses, blind spots, and misdiagnosed root causes. Meceo is an AI-powered analytical workspace built to bring consulting-grade rigor to Root Cause Analysis (RCA)—guiding product, engineering, and operations teams from problem framing to a stress-tested MECE breakdown, and letting them re-slice the investigation across multiple analytical dimensions in seconds.',
     outcomes: [

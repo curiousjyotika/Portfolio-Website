@@ -59,7 +59,7 @@ export default function ProjectsPage() {
           <div className="max-w-2xl space-y-3">
             <p className="text-xs font-semibold text-[#e03f0d]">Selected Projects</p>
             <h1 className="text-3xl font-bold leading-tight tracking-tight text-[#F4F4F5] sm:text-5xl">
-              Apps I built, outside of work, that I can use everyday. Just for fun.
+              Apps I built outside of work that I can use everyday. Just for fun.
             </h1>
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-[#D4D4D8]">
