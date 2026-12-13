@@ -19,7 +19,7 @@
 
   <!-- 3 Mutually Exclusive, Collectively Exhaustive (MECE) Buckets -->
   <rect x="125" y="330" width="280" height="310" rx="34" fill="#1C1C24" />
-  <rect x="160" y="370" width="150" height="26" rx="13" fill="#e03f0d" />
+  <rect x="160" y="370" width="150" height="26" rx="13" fill="#f283a2" />
   <rect x="160" y="422" width="210" height="44" rx="14" fill="#2B2B37" />
   <rect x="160" y="482" width="210" height="44" rx="14" fill="#2B2B37" />
   <rect x="160" y="542" width="165" height="44" rx="14" fill="#F4F4F5" />
@@ -31,8 +31,8 @@
   <rect x="495" y="542" width="180" height="44" rx="14" fill="#D4D4DC" />
 
   <rect x="795" y="330" width="280" height="310" rx="34" fill="#1C1C24" />
-  <rect x="830" y="370" width="140" height="26" rx="13" fill="#F4F4F5" />
+  <rect x="830" y="370" width="140" height="26" rx="13" fill="#7dbadb" />
   <rect x="830" y="422" width="210" height="44" rx="14" fill="#2B2B37" />
   <rect x="830" y="482" width="210" height="44" rx="14" fill="#2B2B37" />
-  <circle cx="935" cy="568" r="32" fill="#e03f0d" />
+  <circle cx="935" cy="568" r="32" fill="#2fc457" />
 </svg>

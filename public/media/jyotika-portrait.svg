@@ -6,7 +6,7 @@
   <path d="M80 780 A260 260 0 0 1 600 780 L600 1050 L80 1050 Z" fill="#1B1B22" />
   <rect x="570" y="610" width="240" height="240" rx="48" fill="#F4F4F5" fill-opacity="0.92" />
   <circle cx="215" cy="245" r="72" fill="#24242E" />
-  <circle cx="215" cy="245" r="24" fill="#e03f0d" />
+  <circle cx="215" cy="245" r="24" fill="#7dbadb" />
 
   <!-- Stylized bold graphic portrait silhouette -->
   <path d="M285 450 C272 290 342 195 455 195 C568 195 636 290 618 455 C636 555 642 645 622 720 L278 720 C264 635 292 540 285 450 Z" fill="#1E1E26" />
@@ -23,5 +23,6 @@
   <!-- Solid stylized jacket shoulders -->
   <path d="M165 1125 C185 880 250 725 370 675 L450 770 L530 675 C650 725 715 880 735 1125 Z" fill="#15151B" />
   <path d="M370 675 L450 865 L530 675 Z" fill="#e03f0d" />
-  <circle cx="710" cy="960" r="34" fill="#e03f0d" />
+  <circle cx="710" cy="960" r="34" fill="#2fc457" />
+  <circle cx="762" cy="495" r="22" fill="#f283a2" />
 </svg>

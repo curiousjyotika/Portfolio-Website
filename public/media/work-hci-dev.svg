@@ -7,6 +7,6 @@
   <!-- Accessible contrast blocks -->
   <circle cx="310" cy="310" r="76" fill="#e03f0d" />
   <rect x="235" y="435" width="240" height="52" rx="26" fill="#F4F4F5" />
-  <rect x="235" y="510" width="160" height="36" rx="18" fill="#323240" />
-  <circle cx="900" cy="545" r="38" fill="#101014" />
+  <rect x="235" y="510" width="160" height="36" rx="18" fill="#7dbadb" />
+  <circle cx="900" cy="545" r="38" fill="#2fc457" />
 </svg>

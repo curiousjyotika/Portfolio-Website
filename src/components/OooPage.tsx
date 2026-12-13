@@ -43,7 +43,7 @@ export default function OooPage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-8 right-6 hidden h-24 w-24 rounded-3xl bg-[#F4F4F5] sm:block"
+          className="pointer-events-none absolute -bottom-8 right-6 hidden h-24 w-24 rounded-3xl bg-[#f283a2] sm:block"
         />
 
         <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -68,12 +68,17 @@ export default function OooPage() {
           </div>
           <div className="h-12 w-12 rounded-2xl bg-white/20" aria-hidden="true" />
         </div>
-        <div className="flex items-center justify-between rounded-3xl bg-[#F4F4F5] p-6 text-[#09090B]">
+        <div className="flex items-center justify-between gap-4 rounded-3xl bg-[#F4F4F5] p-6 text-[#09090B]">
           <div>
             <p className="text-xs font-semibold text-[#52525B]">Passport So Far</p>
             <p className="mt-1 text-xl font-bold">Indonesia · Thailand · Sri Lanka · Vietnam</p>
           </div>
-          <div className="h-12 w-12 shrink-0 rounded-full bg-[#e03f0d]" aria-hidden="true" />
+          <div className="grid shrink-0 grid-cols-2 gap-1.5" aria-hidden="true">
+            <span className="h-5 w-5 rounded-full bg-[#e03f0d]" />
+            <span className="h-5 w-5 rounded-full bg-[#2fc457]" />
+            <span className="h-5 w-5 rounded-full bg-[#7dbadb]" />
+            <span className="h-5 w-5 rounded-full bg-[#f283a2]" />
+          </div>
         </div>
       </section>
 

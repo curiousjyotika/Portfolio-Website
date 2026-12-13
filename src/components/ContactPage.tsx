@@ -18,7 +18,7 @@ export default function ContactPage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-5 right-36 hidden h-14 w-14 rounded-2xl bg-[#F4F4F5] sm:block"
+          className="pointer-events-none absolute bottom-5 right-36 hidden h-14 w-14 rounded-2xl bg-[#7dbadb] sm:block"
         />
         <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl space-y-3">

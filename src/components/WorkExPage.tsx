@@ -36,7 +36,7 @@ export default function WorkExPage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-4 right-32 hidden h-14 w-28 rounded-full bg-[#242430] sm:block"
+          className="pointer-events-none absolute bottom-4 right-32 hidden h-14 w-28 rounded-full bg-[#2fc457] sm:block"
         />
         <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl space-y-3">

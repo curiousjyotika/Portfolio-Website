@@ -3,10 +3,10 @@
   <circle cx="500" cy="375" r="280" fill="#1D1D25" />
   <circle cx="500" cy="375" r="210" fill="#272732" />
   <circle cx="500" cy="375" r="135" fill="#F4F4F5" />
-  <circle cx="500" cy="375" r="68" fill="#101014" />
+  <circle cx="500" cy="375" r="68" fill="#2fc457" />
   <circle cx="500" cy="375" r="28" fill="#e03f0d" />
   <!-- Playful bold geometric dart -->
   <path d="M518 362 L715 190 L745 222 Z" fill="#F4F4F5" />
-  <polygon points="715,190 805,135 775,205 815,240 745,222" fill="#e03f0d" />
+  <polygon points="715,190 805,135 775,205 815,240 745,222" fill="#7dbadb" />
   <circle cx="170" cy="590" r="65" fill="#e03f0d" fill-opacity="0.9" />
 </svg>

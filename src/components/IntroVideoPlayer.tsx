@@ -120,22 +120,22 @@ export default function IntroVideoPlayer() {
     ctx.arc(w * 0.8, h * 0.36 + bounceY, 105, 0, Math.PI * 2);
     ctx.fill();
 
-    // 3. Solid warm ivory half-arch
+    // 3. Solid sky-blue half-arch
     const driftX = Math.cos(t * 1.1) * 24;
-    ctx.fillStyle = '#F4F4F5';
+    ctx.fillStyle = '#7dbadb';
     ctx.beginPath();
     ctx.arc(w * 0.67 + driftX, h * 0.68, 72, Math.PI, 0);
     ctx.fill();
 
-    // 4. Solid floating mini shapes on top-left
-    ctx.fillStyle = '#252531';
+    // 4. Solid floating mini shapes on top-left & mid-right
+    ctx.fillStyle = '#2fc457';
     ctx.beginPath();
-    ctx.arc(w * 0.14, h * 0.25 + Math.cos(t * 1.4) * 14, 46, 0, Math.PI * 2);
+    ctx.arc(w * 0.14, h * 0.25 + Math.cos(t * 1.4) * 14, 34, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = '#e03f0d';
+    ctx.fillStyle = '#f283a2';
     ctx.beginPath();
-    ctx.arc(w * 0.18, h * 0.31 + Math.sin(t * 1.6) * 10, 16, 0, Math.PI * 2);
+    ctx.arc(w * 0.18, h * 0.32 + Math.sin(t * 1.6) * 10, 16, 0, Math.PI * 2);
     ctx.fill();
   }, [currentTime]);
 

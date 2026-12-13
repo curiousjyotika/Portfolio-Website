@@ -53,7 +53,7 @@ export default function ProjectsPage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-6 right-40 hidden h-12 w-12 rounded-full bg-[#F4F4F5] sm:block"
+          className="pointer-events-none absolute top-6 right-40 hidden h-12 w-12 rounded-full bg-[#7dbadb] sm:block"
         />
         <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl space-y-3">

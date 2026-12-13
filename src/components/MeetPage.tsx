@@ -79,7 +79,7 @@ export default function MeetPage({ onNavigate }: MeetPageProps) {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-3 -left-3 h-24 w-36 rounded-3xl bg-[#252530]"
+            className="pointer-events-none absolute -bottom-3 -left-3 h-24 w-36 rounded-3xl bg-[#7dbadb]"
           />
           <div className="relative h-full min-h-[380px] overflow-hidden rounded-3xl bg-[#1A1A22]">
             <EditorialImage
@@ -157,10 +157,11 @@ export default function MeetPage({ onNavigate }: MeetPageProps) {
             </p>
           </div>
 
-          <div className="mt-6 flex items-center gap-3 pt-4 border-t border-white/10">
+          <div className="mt-6 flex items-center gap-2.5 pt-4 border-t border-white/10">
             <span className="inline-block h-3 w-8 rounded-full bg-[#e03f0d]" aria-hidden="true" />
-            <span className="inline-block h-3 w-3 rounded-full bg-[#F4F4F5]" aria-hidden="true" />
-            <span className="inline-block h-3 w-3 rounded-full bg-[#2A2A36]" aria-hidden="true" />
+            <span className="inline-block h-3 w-3 rounded-full bg-[#2fc457]" aria-hidden="true" />
+            <span className="inline-block h-3 w-3 rounded-full bg-[#7dbadb]" aria-hidden="true" />
+            <span className="inline-block h-3 w-3 rounded-full bg-[#f283a2]" aria-hidden="true" />
             <span className="ml-auto text-xs text-[#A1A1AA]">CSPO · Engineer · Analyst</span>
           </div>
         </div>
@@ -177,7 +178,7 @@ export default function MeetPage({ onNavigate }: MeetPageProps) {
           </div>
 
           <div className="rounded-3xl bg-[#1A1A23] p-6 space-y-4">
-            <div className="h-3 w-10 rounded-full bg-[#F4F4F5]" aria-hidden="true" />
+            <div className="h-3 w-10 rounded-full bg-[#7dbadb]" aria-hidden="true" />
             <h2 className="text-base font-semibold text-[#F4F4F5]">Daily Toolkit</h2>
             <ul className="space-y-2.5 text-sm text-[#D4D4D8]">
               {PROFILE.coreToolkit.map((item) => (
