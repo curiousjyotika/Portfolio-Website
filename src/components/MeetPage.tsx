@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { PageId, PROFILE } from '../data/portfolio';
+import { trackEvent } from '../utils/analytics';
 import EditorialImage from './EditorialImage';
 import IntroVideoPlayer from './IntroVideoPlayer';
 
@@ -54,7 +55,14 @@ export default function MeetPage({ onNavigate }: MeetPageProps) {
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <button
               type="button"
-              onClick={() => onNavigate('work')}
+              onClick={() => {
+                trackEvent('cta_click', {
+                  cta_label: 'See Work Ex',
+                  cta_location: 'meet_hero',
+                  destination_page: 'work',
+                });
+                onNavigate('work');
+              }}
               className="inline-flex items-center gap-2 rounded-xl bg-[#e03f0d] px-6 py-3.5 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#ff4e17] active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>See Work Ex</span>
@@ -63,7 +71,14 @@ export default function MeetPage({ onNavigate }: MeetPageProps) {
 
             <button
               type="button"
-              onClick={() => onNavigate('contact')}
+              onClick={() => {
+                trackEvent('cta_click', {
+                  cta_label: 'Say Hello',
+                  cta_location: 'meet_hero',
+                  destination_page: 'contact',
+                });
+                onNavigate('contact');
+              }}
               className="inline-flex items-center gap-2 rounded-xl bg-[#F4F4F5] px-6 py-3.5 text-sm font-semibold text-[#09090B] transition-all duration-150 hover:bg-white active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>Say Hello</span>

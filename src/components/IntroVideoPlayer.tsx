@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Maximize2, Minimize2, Pause, Play, RotateCcw, Subtitles } from 'lucide-react';
+import { trackEvent } from '../utils/analytics';
 
 interface VideoChapter {
   time: number;
@@ -59,11 +60,52 @@ export default function IntroVideoPlayer() {
   const [currentTime, setCurrentTime] = useState(0);
   const [showCaptions, setShowCaptions] = useState(true);
   const [isExpanded, setIsExpanded] = useState(false);
+  const hasStartedRef = useRef(false);
+  const hasCompletedRef = useRef(false);
+  const lastTrackedChapterRef = useRef(0);
+  const chapterSourceRef = useRef<'playback' | 'chapter_button' | 'scrub'>('playback');
 
   const activeChapterIndex = CHAPTERS.reduce((acc, chapter, idx) => {
     return currentTime >= chapter.time ? idx : acc;
   }, 0);
   const activeChapter = CHAPTERS[activeChapterIndex];
+
+  const markVideoStarted = (chapterLabel: string) => {
+    if (!hasStartedRef.current) {
+      hasStartedRef.current = true;
+      trackEvent('intro_video_start', {
+        chapter_label: chapterLabel,
+      });
+    }
+  };
+
+  useEffect(() => {
+    if (activeChapterIndex === lastTrackedChapterRef.current) return;
+
+    if (!isPlaying && chapterSourceRef.current === 'playback') {
+      lastTrackedChapterRef.current = activeChapterIndex;
+      return;
+    }
+
+    const changeMethod = chapterSourceRef.current;
+    chapterSourceRef.current = 'playback';
+    lastTrackedChapterRef.current = activeChapterIndex;
+
+    trackEvent('intro_video_chapter_change', {
+      chapter_index: activeChapterIndex + 1,
+      chapter_label: CHAPTERS[activeChapterIndex].label,
+      change_method: changeMethod,
+    });
+  }, [activeChapterIndex, isPlaying]);
+
+  useEffect(() => {
+    if (currentTime >= DURATION && !hasCompletedRef.current) {
+      hasCompletedRef.current = true;
+      trackEvent('intro_video_complete', {
+        duration_seconds: DURATION,
+      });
+    }
+  }, [currentTime]);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -141,14 +183,20 @@ export default function IntroVideoPlayer() {
 
   const togglePlay = () => {
     if (currentTime >= DURATION) {
+      chapterSourceRef.current = 'playback';
+      markVideoStarted(CHAPTERS[0].label);
       setCurrentTime(0);
       setIsPlaying(true);
       return;
+    }
+    if (!isPlaying) {
+      markVideoStarted(activeChapter.label);
     }
     setIsPlaying((prev) => !prev);
   };
 
   const handleScrub = (value: number) => {
+    chapterSourceRef.current = 'scrub';
     setCurrentTime(value);
   };
 
@@ -257,6 +305,7 @@ export default function IntroVideoPlayer() {
             <button
               type="button"
               onClick={() => {
+                chapterSourceRef.current = 'playback';
                 setCurrentTime(0);
                 setIsPlaying(false);
               }}
@@ -276,6 +325,10 @@ export default function IntroVideoPlayer() {
                   key={chap.label}
                   type="button"
                   onClick={() => {
+                    if (idx !== activeChapterIndex) {
+                      chapterSourceRef.current = 'chapter_button';
+                    }
+                    markVideoStarted(chap.label);
                     setCurrentTime(chap.time);
                     setIsPlaying(true);
                   }}

@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PageId, PROFILE } from './data/portfolio';
+import { trackEvent, trackVirtualPageView } from './utils/analytics';
 import Navbar from './components/Navbar';
 import MeetPage from './components/MeetPage';
 import WorkExPage from './components/WorkExPage';
@@ -9,6 +10,18 @@ import ContactPage from './components/ContactPage';
 
 export default function App() {
   const [activePage, setActivePage] = useState<PageId>('meet');
+  const isFirstRenderRef = useRef(true);
+  const lastTrackedPageRef = useRef<PageId>('meet');
+
+  useEffect(() => {
+    if (isFirstRenderRef.current) {
+      isFirstRenderRef.current = false;
+      return;
+    }
+    if (lastTrackedPageRef.current === activePage) return;
+    lastTrackedPageRef.current = activePage;
+    trackVirtualPageView(activePage);
+  }, [activePage]);
 
   return (
     <div className="flex min-h-screen flex-col bg-[#09090B] text-[#F4F4F5]">
@@ -30,6 +43,9 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-6">
             <a
               href={`mailto:${PROFILE.email}`}
+              onClick={() =>
+                trackEvent('contact_email_click', { link_location: 'footer' })
+              }
               className="transition-colors hover:text-[#F4F4F5]"
             >
               {PROFILE.email}
@@ -37,6 +53,11 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
+                trackEvent('cta_click', {
+                  cta_label: 'Get in touch',
+                  cta_location: 'footer',
+                  destination_page: 'contact',
+                });
                 setActivePage('contact');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { PageId, PROFILE } from '../data/portfolio';
+import { trackEvent } from '../utils/analytics';
 
 interface NavbarProps {
   activePage: PageId;
@@ -30,7 +31,16 @@ export default function Navbar({ activePage, onNavigate }: NavbarProps) {
         {/* Zone 1: Wordmark with subtle solid geometric mark */}
         <button
           type="button"
-          onClick={() => handleSelect('meet')}
+          onClick={() => {
+            if (activePage !== 'meet') {
+              trackEvent('nav_click', {
+                nav_item: 'brand_home',
+                nav_location: 'brand_logo',
+                destination_page: 'meet',
+              });
+            }
+            handleSelect('meet');
+          }}
           className="group flex items-center gap-2.5 text-left text-lg font-semibold tracking-tight text-[#F4F4F5] transition-colors hover:text-[#e03f0d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e03f0d] whitespace-nowrap shrink-0 cursor-pointer"
         >
           <span
@@ -48,7 +58,16 @@ export default function Navbar({ activePage, onNavigate }: NavbarProps) {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => handleSelect(item.id)}
+                onClick={() => {
+                  if (item.id !== activePage) {
+                    trackEvent('nav_click', {
+                      nav_item: item.id,
+                      nav_location: 'desktop_nav',
+                      destination_page: item.id,
+                    });
+                  }
+                  handleSelect(item.id);
+                }}
                 className={`relative py-1 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e03f0d] ${
                   isActive ? 'text-[#F4F4F5]' : 'text-[#A1A1AA] hover:text-[#F4F4F5]'
                 }`}
@@ -71,6 +90,12 @@ export default function Navbar({ activePage, onNavigate }: NavbarProps) {
             href={PROFILE.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackEvent('resume_click', {
+                link_location: 'navbar_desktop',
+                file_name: 'Jyotika-Sawlani-SrBA_f7a8b7a0.pdf',
+              })
+            }
             className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-[#e03f0d] px-4 py-2 text-xs font-semibold text-white transition-all duration-150 hover:bg-[#ff4e17] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e03f0d] whitespace-nowrap shrink-0"
           >
             <span>Resume</span>
@@ -99,7 +124,16 @@ export default function Navbar({ activePage, onNavigate }: NavbarProps) {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => handleSelect(item.id)}
+                  onClick={() => {
+                    if (item.id !== activePage) {
+                      trackEvent('nav_click', {
+                        nav_item: item.id,
+                        nav_location: 'mobile_nav',
+                        destination_page: item.id,
+                      });
+                    }
+                    handleSelect(item.id);
+                  }}
                   className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer ${
                     isActive
                       ? 'bg-[#e03f0d] text-white'
@@ -115,6 +149,12 @@ export default function Navbar({ activePage, onNavigate }: NavbarProps) {
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent('resume_click', {
+                  link_location: 'navbar_mobile',
+                  file_name: 'Jyotika-Sawlani-SrBA_f7a8b7a0.pdf',
+                })
+              }
               className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#F4F4F5] px-4 py-2.5 text-sm font-semibold text-[#09090B]"
             >
               <span>View Resume PDF</span>

@@ -1,24 +1,49 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { WORK_EXPERIENCE } from '../data/portfolio';
+import { trackEvent } from '../utils/analytics';
 import EditorialImage from './EditorialImage';
 
 export default function WorkExPage() {
   const [activeIndex, setActiveIndex] = useState(0);
   const total = WORK_EXPERIENCE.length;
 
-  const goPrev = useCallback(() => {
-    setActiveIndex((prev) => (prev === 0 ? total - 1 : prev - 1));
-  }, [total]);
+  const selectExperience = useCallback(
+    (nextIndex: number, method: 'stepper' | 'arrow_button' | 'keyboard') => {
+      if (nextIndex === activeIndex || nextIndex < 0 || nextIndex >= total) return;
+      const item = WORK_EXPERIENCE[nextIndex];
+      trackEvent('experience_select', {
+        experience_id: item.id,
+        company: item.company,
+        role: item.role,
+        experience_index: item.index,
+        selection_method: method,
+      });
+      setActiveIndex(nextIndex);
+    },
+    [activeIndex, total]
+  );
 
-  const goNext = useCallback(() => {
-    setActiveIndex((prev) => (prev === total - 1 ? 0 : prev + 1));
-  }, [total]);
+  const goPrev = useCallback(
+    (method: 'arrow_button' | 'keyboard' = 'arrow_button') => {
+      const nextIndex = activeIndex === 0 ? total - 1 : activeIndex - 1;
+      selectExperience(nextIndex, method);
+    },
+    [activeIndex, total, selectExperience]
+  );
+
+  const goNext = useCallback(
+    (method: 'arrow_button' | 'keyboard' = 'arrow_button') => {
+      const nextIndex = activeIndex === total - 1 ? 0 : activeIndex + 1;
+      selectExperience(nextIndex, method);
+    },
+    [activeIndex, total, selectExperience]
+  );
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowLeft') goPrev();
-      if (e.key === 'ArrowRight') goNext();
+      if (e.key === 'ArrowLeft') goPrev('keyboard');
+      if (e.key === 'ArrowRight') goNext('keyboard');
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
@@ -61,7 +86,7 @@ export default function WorkExPage() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => selectExperience(idx, 'stepper')}
                   className={`rounded-xl px-4 py-2 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-[#e03f0d] text-white'
@@ -82,7 +107,7 @@ export default function WorkExPage() {
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={goPrev}
+                onClick={() => goPrev('arrow_button')}
                 aria-label="Previous work experience"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#1A1A22] text-[#F4F4F5] transition-colors hover:bg-[#e03f0d] hover:text-white cursor-pointer"
               >
@@ -90,7 +115,7 @@ export default function WorkExPage() {
               </button>
               <button
                 type="button"
-                onClick={goNext}
+                onClick={() => goNext('arrow_button')}
                 aria-label="Next work experience"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#1A1A22] text-[#F4F4F5] transition-colors hover:bg-[#e03f0d] hover:text-white cursor-pointer"
               >

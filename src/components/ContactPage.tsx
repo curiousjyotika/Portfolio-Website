@@ -1,5 +1,6 @@
 import { ExternalLink, Linkedin, Mail, MapPin } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
+import { trackEvent } from '../utils/analytics';
 
 const GOOGLE_FORM_EMBED_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSf_s_O_hz_bkUI2_t5Ys5WyjM6eZJv3zvWM44x9vlAYgQ1FKA/viewform?embedded=true';
@@ -45,6 +46,9 @@ export default function ContactPage() {
                 </span>
                 <a
                   href={`mailto:${PROFILE.email}`}
+                  onClick={() =>
+                    trackEvent('contact_email_click', { link_location: 'contact_card' })
+                  }
                   className="font-medium text-[#F4F4F5] transition-colors hover:text-[#e03f0d]"
                 >
                   {PROFILE.email}
@@ -58,6 +62,9 @@ export default function ContactPage() {
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('linkedin_click', { link_location: 'contact_card' })
+                  }
                   className="inline-flex items-center gap-1.5 font-medium text-[#F4F4F5] transition-colors hover:text-[#e03f0d]"
                 >
                   <span>linkedin.com/in/jyotika-sawlani</span>

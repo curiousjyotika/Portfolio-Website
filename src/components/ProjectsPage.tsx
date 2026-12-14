@@ -1,30 +1,56 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { PROJECTS } from '../data/portfolio';
+import { trackEvent } from '../utils/analytics';
 import EditorialImage from './EditorialImage';
 
 export default function ProjectsPage() {
   const [activeIndex, setActiveIndex] = useState(0);
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
+  const startedVideosRef = useRef<Set<string>>(new Set());
+  const completedVideosRef = useRef<Set<string>>(new Set());
   const total = PROJECTS.length;
 
-  const goUp = useCallback(() => {
-    setActiveIndex((prev) => (prev === 0 ? total - 1 : prev - 1));
-  }, [total]);
+  const selectProject = useCallback(
+    (nextIndex: number, method: 'rail' | 'arrow_button' | 'keyboard') => {
+      if (nextIndex === activeIndex || nextIndex < 0 || nextIndex >= total) return;
+      const project = PROJECTS[nextIndex];
+      trackEvent('project_select', {
+        project_id: project.id,
+        project_title: project.title,
+        project_index: project.index,
+        selection_method: method,
+      });
+      setActiveIndex(nextIndex);
+    },
+    [activeIndex, total]
+  );
 
-  const goDown = useCallback(() => {
-    setActiveIndex((prev) => (prev === total - 1 ? 0 : prev + 1));
-  }, [total]);
+  const goUp = useCallback(
+    (method: 'arrow_button' | 'keyboard' = 'arrow_button') => {
+      const nextIndex = activeIndex === 0 ? total - 1 : activeIndex - 1;
+      selectProject(nextIndex, method);
+    },
+    [activeIndex, total, selectProject]
+  );
+
+  const goDown = useCallback(
+    (method: 'arrow_button' | 'keyboard' = 'arrow_button') => {
+      const nextIndex = activeIndex === total - 1 ? 0 : activeIndex + 1;
+      selectProject(nextIndex, method);
+    },
+    [activeIndex, total, selectProject]
+  );
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowUp') {
         e.preventDefault();
-        goUp();
+        goUp('keyboard');
       }
       if (e.key === 'ArrowDown') {
         e.preventDefault();
-        goDown();
+        goDown('keyboard');
       }
     };
     window.addEventListener('keydown', handleKey);
@@ -80,7 +106,7 @@ export default function ProjectsPage() {
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={goUp}
+                onClick={() => goUp('arrow_button')}
                 aria-label="Previous project"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#1A1A22] text-[#F4F4F5] transition-colors hover:bg-[#e03f0d] hover:text-white cursor-pointer"
               >
@@ -88,7 +114,7 @@ export default function ProjectsPage() {
               </button>
               <button
                 type="button"
-                onClick={goDown}
+                onClick={() => goDown('arrow_button')}
                 aria-label="Next project"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#1A1A22] text-[#F4F4F5] transition-colors hover:bg-[#e03f0d] hover:text-white cursor-pointer"
               >
@@ -104,7 +130,7 @@ export default function ProjectsPage() {
                 <button
                   key={proj.id}
                   type="button"
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => selectProject(idx, 'rail')}
                   className={`group flex w-full items-start gap-4 rounded-2xl p-4 text-left transition-all duration-150 cursor-pointer ${
                     isActive
                       ? 'bg-[#e03f0d] text-white'
@@ -163,6 +189,24 @@ export default function ProjectsPage() {
                         controls
                         playsInline
                         preload="metadata"
+                        onPlay={() => {
+                          if (!startedVideosRef.current.has(project.id)) {
+                            startedVideosRef.current.add(project.id);
+                            trackEvent('project_video_start', {
+                              project_id: project.id,
+                              project_title: project.title,
+                            });
+                          }
+                        }}
+                        onEnded={() => {
+                          if (!completedVideosRef.current.has(project.id)) {
+                            completedVideosRef.current.add(project.id);
+                            trackEvent('project_video_complete', {
+                              project_id: project.id,
+                              project_title: project.title,
+                            });
+                          }
+                        }}
                         aria-label={`${project.title} walkthrough video`}
                         className="h-full w-full bg-[#09090B] object-contain"
                       >
