@@ -50,7 +50,7 @@ export const PROFILE = {
   certification: 'CSPO Certified · AI-Powered Delivery',
   location: 'Ahmedabad, India',
   email: 'sawlanijyotika@gmail.com',
-  phone: '+91-7383644843',
+  linkedin: 'https://www.linkedin.com/in/jyotika-sawlani/',
   whatsappNumber: '917383644843',
   resumeUrl: assetUrl('/assets/aistudio/Jyotika-Sawlani-SrBA_f7a8b7a0.pdf'),
   tagline: 'Chasing the why and how.',

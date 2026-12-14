@@ -1,4 +1,4 @@
-import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import { ExternalLink, Linkedin, Mail, MapPin } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
 const GOOGLE_FORM_EMBED_URL =
@@ -28,7 +28,7 @@ export default function ContactPage() {
             </h1>
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-[#D4D4D8]">
-            Fill out the form below or reach out directly by email or phone.
+            Fill out the form below or reach out directly by email or LinkedIn.
           </p>
         </div>
       </section>
@@ -52,9 +52,17 @@ export default function ContactPage() {
               </li>
               <li className="flex items-center gap-3">
                 <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#202029] text-[#e03f0d]">
-                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  <Linkedin className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <span className="font-mono tabular-nums text-[#F4F4F5]">{PROFILE.phone}</span>
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-medium text-[#F4F4F5] transition-colors hover:text-[#e03f0d]"
+                >
+                  <span>linkedin.com/in/jyotika-sawlani</span>
+                  <ExternalLink className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
+                </a>
               </li>
               <li className="flex items-center gap-3">
                 <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#202029] text-[#e03f0d]">
