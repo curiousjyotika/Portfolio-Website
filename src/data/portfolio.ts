@@ -52,7 +52,24 @@ export const PROFILE = {
   email: 'sawlanijyotika@gmail.com',
   linkedin: 'https://www.linkedin.com/in/jyotika-sawlani/',
   whatsappNumber: '917383644843',
-  resumeUrl: assetUrl('/assets/aistudio/Jyotika-Sawlani-SrBA_f7a8b7a0.pdf'),
+  resumes: {
+    businessAnalysis: {
+      id: 'business_analysis' as const,
+      label: 'Business Analyst Profile',
+      meta: 'Senior Business Analyst · PDF',
+      url: assetUrl('/assets/aistudio/Jyotika-Sawlani-SrBA_8d253924.pdf'),
+      fileName: 'Jyotika-Sawlani-SrBA_8d253924.pdf',
+      downloadName: 'Jyotika-Sawlani-Senior-BA.pdf',
+    },
+    product: {
+      id: 'product' as const,
+      label: 'Product Profile',
+      meta: 'Product & APM · PDF',
+      url: assetUrl('/assets/aistudio/Jyotika-Sawlani-APM_ee7a2975.pdf'),
+      fileName: 'Jyotika-Sawlani-APM_ee7a2975.pdf',
+      downloadName: 'Jyotika-Sawlani-Product-APM.pdf',
+    },
+  },
   tagline: 'Chasing the why and how.',
   bioParagraphs: [
     'Hi! I’m Jyotika. I enjoy understanding why things are built, how they work, what could make them better.',
@@ -76,6 +93,8 @@ export const PROFILE = {
     'Agile Backlog & Stakeholder Alignment',
   ],
   portrait: assetUrl('/media/jyotika-portrait.svg'),
+  introVideo: assetUrl('/media/jyotika-intro.mp4'),
+  introSubtitles: assetUrl('/media/jyotika-intro.vtt'),
 };
 
 export const WORK_EXPERIENCE: WorkExperienceItem[] = [

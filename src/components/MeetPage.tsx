@@ -12,11 +12,11 @@ interface MeetPageProps {
 const FUN_CARDS = [
   {
     title: 'At 10 AM',
-    body: 'Translating tricky insurance rules into clear user stories engineers actually enjoy reading.',
+    body: 'Translating tricky business nuances and rules into clear documentation and user stories engineers actually understand.',
   },
   {
     title: 'At 3 PM',
-    body: 'Teaching Cursor + internal MCPs to turn plain English into clean SSRS .rdl files.',
+    body: 'Working with engineers, QA, and executives to report KPIs driving business decisions.',
   },
   {
     title: 'At 8 PM',

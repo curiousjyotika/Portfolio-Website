@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronDown, Download, Menu, X } from 'lucide-react';
 import { PageId, PROFILE } from '../data/portfolio';
 import { trackEvent } from '../utils/analytics';
 
@@ -16,12 +16,48 @@ const NAV_ITEMS: { id: PageId; label: string }[] = [
   { id: 'contact', label: 'Contact' },
 ];
 
+const RESUME_OPTIONS = [
+  PROFILE.resumes.businessAnalysis,
+  PROFILE.resumes.product,
+];
+
 export default function Navbar({ activePage, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [resumeMenuOpen, setResumeMenuOpen] = useState(false);
+  const [mobileResumeOpen, setMobileResumeOpen] = useState(false);
+  const resumeDropdownRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!resumeMenuOpen) return;
+
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        resumeDropdownRef.current &&
+        !resumeDropdownRef.current.contains(e.target as Node)
+      ) {
+        setResumeMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setResumeMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [resumeMenuOpen]);
 
   const handleSelect = (page: PageId) => {
     onNavigate(page);
     setMobileOpen(false);
+    setResumeMenuOpen(false);
+    setMobileResumeOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -86,25 +122,71 @@ export default function Navbar({ activePage, onNavigate }: NavbarProps) {
 
         {/* Zone 3: Primary action + mobile menu button */}
         <div className="flex items-center gap-3 shrink-0">
-          <a
-            href={PROFILE.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() =>
-              trackEvent('resume_click', {
-                link_location: 'navbar_desktop',
-                file_name: 'Jyotika-Sawlani-SrBA_f7a8b7a0.pdf',
-              })
-            }
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-[#e03f0d] px-4 py-2 text-xs font-semibold text-white transition-all duration-150 hover:bg-[#ff4e17] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e03f0d] whitespace-nowrap shrink-0"
-          >
-            <span>Resume</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+          <div ref={resumeDropdownRef} className="relative hidden sm:block">
+            <button
+              type="button"
+              onClick={() => setResumeMenuOpen((prev) => !prev)}
+              aria-haspopup="menu"
+              aria-expanded={resumeMenuOpen}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#e03f0d] px-4 py-2 text-xs font-semibold text-white transition-all duration-150 hover:bg-[#ff4e17] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e03f0d] whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Resume</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                  resumeMenuOpen ? 'rotate-180' : ''
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {resumeMenuOpen && (
+              <div
+                role="menu"
+                aria-label="Choose resume profile"
+                className="absolute right-0 mt-2.5 w-72 overflow-hidden rounded-2xl border border-white/10 bg-[#14141A] p-2 shadow-2xl"
+              >
+                <div className="flex flex-col gap-1">
+                  {RESUME_OPTIONS.map((option) => (
+                    <a
+                      key={option.id}
+                      role="menuitem"
+                      href={option.url}
+                      download={option.downloadName}
+                      onClick={() => {
+                        trackEvent('resume_click', {
+                          link_location: 'navbar_desktop',
+                          resume_profile: option.id,
+                          file_name: option.fileName,
+                        });
+                        setResumeMenuOpen(false);
+                      }}
+                      className="group flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors hover:bg-[#1E1E26] focus-visible:outline-2 focus-visible:outline-[#e03f0d]"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-[#F4F4F5] group-hover:text-white">
+                          {option.label}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-[#A1A1AA]">
+                          {option.meta}
+                        </p>
+                      </div>
+                      <Download
+                        className="h-4 w-4 shrink-0 text-[#e03f0d] transition-transform duration-150 group-hover:translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
 
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
+            onClick={() => {
+              setMobileOpen((prev) => !prev);
+              setMobileResumeOpen(false);
+            }}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#18181F] text-[#F4F4F5] transition-colors hover:bg-[#e03f0d] md:hidden cursor-pointer"
@@ -145,21 +227,58 @@ export default function Navbar({ activePage, onNavigate }: NavbarProps) {
                 </button>
               );
             })}
-            <a
-              href={PROFILE.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackEvent('resume_click', {
-                  link_location: 'navbar_mobile',
-                  file_name: 'Jyotika-Sawlani-SrBA_f7a8b7a0.pdf',
-                })
-              }
-              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#F4F4F5] px-4 py-2.5 text-sm font-semibold text-[#09090B]"
-            >
-              <span>View Resume PDF</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+
+            <div className="mt-2 space-y-2">
+              <button
+                type="button"
+                onClick={() => setMobileResumeOpen((prev) => !prev)}
+                aria-expanded={mobileResumeOpen}
+                className="flex w-full items-center justify-between rounded-xl bg-[#F4F4F5] px-4 py-2.5 text-sm font-semibold text-[#09090B] cursor-pointer"
+              >
+                <span>Resume</span>
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform duration-150 ${
+                    mobileResumeOpen ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {mobileResumeOpen && (
+                <div className="flex flex-col gap-1.5 rounded-2xl bg-[#141419] p-2">
+                  {RESUME_OPTIONS.map((option) => (
+                    <a
+                      key={option.id}
+                      href={option.url}
+                      download={option.downloadName}
+                      onClick={() => {
+                        trackEvent('resume_click', {
+                          link_location: 'navbar_mobile',
+                          resume_profile: option.id,
+                          file_name: option.fileName,
+                        });
+                        setMobileResumeOpen(false);
+                        setMobileOpen(false);
+                      }}
+                      className="flex items-center justify-between gap-3 rounded-xl bg-[#1B1B23] px-3.5 py-2.5 text-left transition-colors hover:bg-[#23232D]"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-[#F4F4F5]">
+                          {option.label}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-[#A1A1AA]">
+                          {option.meta}
+                        </p>
+                      </div>
+                      <Download
+                        className="h-4 w-4 shrink-0 text-[#e03f0d]"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
           </nav>
         </div>
       )}
